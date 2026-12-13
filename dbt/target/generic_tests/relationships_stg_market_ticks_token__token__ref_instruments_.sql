@@ -1,0 +1,1 @@
+{{ test_relationships(column_name="token", field="token", model=get_where_subquery(ref('stg_market_ticks')), to=ref('instruments')) }}{{ config({"meta":{},"severity":"WARN","tags":[]}) }}

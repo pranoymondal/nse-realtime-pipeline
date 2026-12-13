@@ -1,0 +1,1 @@
+{{ test_accepted_values(column_name="exchange", model=get_where_subquery(ref('stg_market_ticks')), values=["NSE","BSE","NFO","BFO","MCX"]) }}

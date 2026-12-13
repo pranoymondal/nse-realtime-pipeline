@@ -1,0 +1,1 @@
+{{ test_not_null(column_name="tick_ts_ist", model=get_where_subquery(ref('stg_market_ticks'))) }}

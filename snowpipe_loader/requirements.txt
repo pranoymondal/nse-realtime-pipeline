@@ -1,0 +1,4 @@
+confluent-kafka==2.16.2
+snowflake-connector-python==4.8.1
+PyJWT==2.10.1
+cryptography>=44

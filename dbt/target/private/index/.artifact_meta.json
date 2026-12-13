@@ -1,0 +1,21 @@
+{
+  "target_dir": "/home/pranoy/projects/nse-realtime-pipeline/dbt/target",
+  "fingerprints": {
+    "run_results.json": {
+      "size": 26824,
+      "modified_secs": 1796967519
+    },
+    "manifest.json": {
+      "size": 666983,
+      "modified_secs": 1796967519
+    },
+    "semantic_manifest.json": {
+      "size": 234,
+      "modified_secs": 1796967501
+    }
+  },
+  "write_source": "DirectWrite",
+  "context_dir": null,
+  "context_fingerprints": {},
+  "source_identity": null
+}

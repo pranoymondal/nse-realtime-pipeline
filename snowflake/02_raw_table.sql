@@ -1,0 +1,12 @@
+-- Created by the ingest role so that role OWNS the table (the connector needs that)
+USE ROLE KAFKA_INGEST_ROLE;
+USE DATABASE MARKET_DB;
+USE SCHEMA RAW;
+
+CREATE TABLE IF NOT EXISTS MARKET_TICKS (
+    RECORD_METADATA VARIANT COMMENT 'Kafka topic/partition/offset/key',
+    RECORD_CONTENT  VARIANT COMMENT 'The JSON tick exactly as the producer sent it'
+);
+
+USE ROLE ACCOUNTADMIN;
+GRANT SELECT ON TABLE MARKET_DB.RAW.MARKET_TICKS TO ROLE TRANSFORM_ROLE;

@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_market_ticks
+    description: Typed, de-duplicated ticks. Grain = one row per event_id.
+    columns:
+      - name: event_id
+        description: UUID created by the producer for every tick.
+        data_tests: [unique, not_null]
+      - name: token
+        description: Angel One instrument token.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('instruments')
+                field: token
+              config:
+                severity: warn
+      - name: exchange
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['NSE', 'BSE', 'NFO', 'BFO', 'MCX']
+      - name: last_price
+        description: Last traded price in rupees.
+        data_tests: [not_null, positive_value]
+      - name: tick_ts_ist
+        description: Exchange timestamp converted to India time.
+        data_tests: [not_null]

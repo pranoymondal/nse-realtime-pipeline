@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_candles_1m
+    description: 1-minute OHLCV candles. Grain = token + candle_minute.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: ['token', 'candle_minute']
+    columns:
+      - name: close_price
+        data_tests: [not_null, positive_value]
+      - name: tick_count
+        data_tests: [positive_value]

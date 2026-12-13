@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Landing zone written by the Snowflake Kafka connector (Snowpipe Streaming).
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'MARKET_DB') }}"
+    schema: RAW
+    tables:
+      - name: market_ticks
+        identifier: MARKET_TICKS
+        description: One row per Kafka message. JSON lives in RECORD_CONTENT.
+        config:
+          loaded_at_field: "RECORD_CONTENT:produced_at::timestamp_tz"
+          freshness:
+            warn_after: {count: 5, period: minute}
+            error_after: {count: 30, period: minute}

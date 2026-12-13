@@ -1,0 +1,104 @@
+token,symbol,company_name,instrument_type,sector
+99926000,NIFTY 50,Nifty 50 Index,INDEX,Index
+99926009,NIFTY BANK,Nifty Bank Index,INDEX,Index
+99926013,NIFTY NEXT 50,Nifty Next 50 Index,INDEX,Index
+25,ADANIENT-EQ,Adani Enterprises Ltd.,EQUITY,Metals & Mining
+15083,ADANIPORTS-EQ,Adani Ports and Special Economic Zone Ltd.,EQUITY,Services
+157,APOLLOHOSP-EQ,Apollo Hospitals Enterprise Ltd.,EQUITY,Healthcare
+236,ASIANPAINT-EQ,Asian Paints Ltd.,EQUITY,Consumer Durables
+5900,AXISBANK-EQ,Axis Bank Ltd.,EQUITY,Financial Services
+19585,BSE-EQ,BSE Ltd.,EQUITY,Financial Services
+16669,BAJAJ-AUTO-EQ,Bajaj Auto Ltd.,EQUITY,Automobile and Auto Components
+317,BAJFINANCE-EQ,Bajaj Finance Ltd.,EQUITY,Financial Services
+16675,BAJAJFINSV-EQ,Bajaj Finserv Ltd.,EQUITY,Financial Services
+383,BEL-EQ,Bharat Electronics Ltd.,EQUITY,Capital Goods
+10604,BHARTIARTL-EQ,Bharti Airtel Ltd.,EQUITY,Telecommunication
+694,CIPLA-EQ,Cipla Ltd.,EQUITY,Healthcare
+20374,COALINDIA-EQ,Coal India Ltd.,EQUITY,Oil Gas & Consumable Fuels
+881,DRREDDY-EQ,Dr. Reddy's Laboratories Ltd.,EQUITY,Healthcare
+910,EICHERMOT-EQ,Eicher Motors Ltd.,EQUITY,Automobile and Auto Components
+5097,ETERNAL-EQ,Eternal Ltd.,EQUITY,Consumer Services
+1232,GRASIM-EQ,Grasim Industries Ltd.,EQUITY,Construction Materials
+7229,HCLTECH-EQ,HCL Technologies Ltd.,EQUITY,Information Technology
+1333,HDFCBANK-EQ,HDFC Bank Ltd.,EQUITY,Financial Services
+467,HDFCLIFE-EQ,HDFC Life Insurance Company Ltd.,EQUITY,Financial Services
+1363,HINDALCO-EQ,Hindalco Industries Ltd.,EQUITY,Metals & Mining
+1394,HINDUNILVR-EQ,Hindustan Unilever Ltd.,EQUITY,Fast Moving Consumer Goods
+4963,ICICIBANK-EQ,ICICI Bank Ltd.,EQUITY,Financial Services
+1660,ITC-EQ,ITC Ltd.,EQUITY,Fast Moving Consumer Goods
+1594,INFY-EQ,Infosys Ltd.,EQUITY,Information Technology
+11195,INDIGO-EQ,InterGlobe Aviation Ltd.,EQUITY,Services
+11723,JSWSTEEL-EQ,JSW Steel Ltd.,EQUITY,Metals & Mining
+18143,JIOFIN-EQ,Jio Financial Services Ltd.,EQUITY,Financial Services
+1922,KOTAKBANK-EQ,Kotak Mahindra Bank Ltd.,EQUITY,Financial Services
+11483,LT-EQ,Larsen & Toubro Ltd.,EQUITY,Construction
+2031,M&M-EQ,Mahindra & Mahindra Ltd.,EQUITY,Automobile and Auto Components
+10999,MARUTI-EQ,Maruti Suzuki India Ltd.,EQUITY,Automobile and Auto Components
+22377,MAXHEALTH-EQ,Max Healthcare Institute Ltd.,EQUITY,Healthcare
+11630,NTPC-EQ,NTPC Ltd.,EQUITY,Power
+17963,NESTLEIND-EQ,Nestle India Ltd.,EQUITY,Fast Moving Consumer Goods
+2475,ONGC-EQ,Oil & Natural Gas Corporation Ltd.,EQUITY,Oil Gas & Consumable Fuels
+14977,POWERGRID-EQ,Power Grid Corporation of India Ltd.,EQUITY,Power
+2885,RELIANCE-EQ,Reliance Industries Ltd.,EQUITY,Oil Gas & Consumable Fuels
+21808,SBILIFE-EQ,SBI Life Insurance Company Ltd.,EQUITY,Financial Services
+4306,SHRIRAMFIN-EQ,Shriram Finance Ltd.,EQUITY,Financial Services
+3045,SBIN-EQ,State Bank of India,EQUITY,Financial Services
+3351,SUNPHARMA-EQ,Sun Pharmaceutical Industries Ltd.,EQUITY,Healthcare
+11536,TCS-EQ,Tata Consultancy Services Ltd.,EQUITY,Information Technology
+3432,TATACONSUM-EQ,Tata Consumer Products Ltd.,EQUITY,Fast Moving Consumer Goods
+3456,TMPV-EQ,Tata Motors Passenger Vehicles Ltd.,EQUITY,Automobile and Auto Components
+3499,TATASTEEL-EQ,Tata Steel Ltd.,EQUITY,Metals & Mining
+13538,TECHM-EQ,Tech Mahindra Ltd.,EQUITY,Information Technology
+3506,TITAN-EQ,Titan Company Ltd.,EQUITY,Consumer Durables
+1964,TRENT-EQ,Trent Ltd.,EQUITY,Consumer Services
+11532,ULTRACEMCO-EQ,UltraTech Cement Ltd.,EQUITY,Construction Materials
+13,ABB-EQ,ABB India Ltd.,EQUITY,Capital Goods
+10217,ADANIENSOL-EQ,Adani Energy Solutions Ltd.,EQUITY,Power
+3563,ADANIGREEN-EQ,Adani Green Energy Ltd.,EQUITY,Power
+17388,ADANIPOWER-EQ,Adani Power Ltd.,EQUITY,Power
+1270,AMBUJACEM-EQ,Ambuja Cements Ltd.,EQUITY,Construction Materials
+19913,DMART-EQ,Avenue Supermarts Ltd.,EQUITY,Consumer Services
+305,BAJAJHLDNG-EQ,Bajaj Holdings & Investment Ltd.,EQUITY,Financial Services
+4668,BANKBARODA-EQ,Bank of Baroda,EQUITY,Financial Services
+526,BPCL-EQ,Bharat Petroleum Corporation Ltd.,EQUITY,Oil Gas & Consumable Fuels
+2181,BOSCHLTD-EQ,Bosch Ltd.,EQUITY,Automobile and Auto Components
+547,BRITANNIA-EQ,Britannia Industries Ltd.,EQUITY,Fast Moving Consumer Goods
+760,CGPOWER-EQ,CG Power and Industrial Solutions Ltd.,EQUITY,Capital Goods
+10794,CANBK-EQ,Canara Bank,EQUITY,Financial Services
+685,CHOLAFIN-EQ,Cholamandalam Investment and Finance Company Ltd.,EQUITY,Financial Services
+1901,CUMMINSIND-EQ,Cummins India Ltd.,EQUITY,Capital Goods
+14732,DLF-EQ,DLF Ltd.,EQUITY,Realty
+10940,DIVISLAB-EQ,Divi's Laboratories Ltd.,EQUITY,Healthcare
+4717,GAIL-EQ,GAIL (India) Ltd.,EQUITY,Oil Gas & Consumable Fuels
+10099,GODREJCP-EQ,Godrej Consumer Products Ltd.,EQUITY,Fast Moving Consumer Goods
+4244,HDFCAMC-EQ,HDFC Asset Management Company Ltd.,EQUITY,Financial Services
+2303,HAL-EQ,Hindustan Aeronautics Ltd.,EQUITY,Capital Goods
+1424,HINDZINC-EQ,Hindustan Zinc Ltd.,EQUITY,Metals & Mining
+18457,POWERINDIA-EQ,Hitachi Energy India Ltd.,EQUITY,Capital Goods
+25844,HYUNDAI-EQ,Hyundai Motor India Ltd.,EQUITY,Automobile and Auto Components
+1624,IOC-EQ,Indian Oil Corporation Ltd.,EQUITY,Oil Gas & Consumable Fuels
+2029,IRFC-EQ,Indian Railway Finance Corporation Ltd.,EQUITY,Financial Services
+6733,JINDALSTEL-EQ,Jindal Steel Ltd.,EQUITY,Metals & Mining
+17818,LTM-EQ,LTM Ltd.,EQUITY,Information Technology
+509,MAZDOCK-EQ,Mazagoan Dock Shipbuilders Ltd.,EQUITY,Capital Goods
+23650,MUTHOOTFIN-EQ,Muthoot Finance Ltd.,EQUITY,Financial Services
+2664,PIDILITIND-EQ,Pidilite Industries Ltd.,EQUITY,Chemicals
+9590,POLYCAB-EQ,Polycab India Ltd.,EQUITY,Capital Goods
+14299,PFC-EQ,Power Finance Corporation Ltd.,EQUITY,Financial Services
+10666,PNB-EQ,Punjab National Bank,EQUITY,Financial Services
+4204,MOTHERSON-EQ,Samvardhana Motherson International Ltd.,EQUITY,Automobile and Auto Components
+756871,ENRIN-EQ,Siemens Energy India Ltd.,EQUITY,Capital Goods
+3150,SIEMENS-EQ,Siemens Ltd.,EQUITY,Capital Goods
+13332,SOLARINDS-EQ,Solar Industries India Ltd.,EQUITY,Chemicals
+8479,TVSMOTOR-EQ,TVS Motor Company Ltd.,EQUITY,Automobile and Auto Components
+759265,TATACAP-EQ,Tata Capital Ltd.,EQUITY,Financial Services
+759782,TMCV-EQ,Tata Motors Ltd.,EQUITY,Capital Goods
+3426,TATAPOWER-EQ,Tata Power Co. Ltd.,EQUITY,Power
+3518,TORNTPHARM-EQ,Torrent Pharmaceuticals Ltd.,EQUITY,Healthcare
+10753,UNIONBANK-EQ,Union Bank of India,EQUITY,Financial Services
+18921,VBL-EQ,Varun Beverages Ltd.,EQUITY,Fast Moving Consumer Goods
+750174,VAML-EQ,Vedanta Aluminium Metal Ltd.,EQUITY,Metals & Mining
+3063,VEDL-EQ,Vedanta Ltd.,EQUITY,Metals & Mining
+14366,IDEA-EQ,Vodafone Idea Ltd.,EQUITY,Telecommunication
+3787,WIPRO-EQ,Wipro Ltd.,EQUITY,Information Technology
+7929,ZYDUSLIFE-EQ,Zydus Lifesciences Ltd.,EQUITY,Healthcare

@@ -1,0 +1,16 @@
+nse_market:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_DBT_USER', 'SVC_DBT') }}"
+      role: "{{ env_var('SNOWFLAKE_DBT_ROLE', 'TRANSFORM_ROLE') }}"
+      authenticator: snowflake_jwt
+      private_key_path: "{{ env_var('SNOWFLAKE_DBT_KEY_FILE', '../keys/svc_dbt_rsa_key.p8') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'MARKET_DB') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'MARKET_WH') }}"
+      schema: ANALYTICS
+      threads: 4
+      client_session_keep_alive: false
+      query_tag: dbt_nse_market

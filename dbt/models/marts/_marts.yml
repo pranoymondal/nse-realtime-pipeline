@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: mart_intraday_summary
+    description: Latest-day snapshot per instrument (KPI cards). Grain = token.
+    columns:
+      - name: token
+        data_tests: [unique, not_null]
+      - name: last_price
+        data_tests: [not_null, positive_value]
+      - name: range_position
+        description: 0 = at day low, 1 = at day high.
+
+  - name: mart_observations
+    description: Rule-based descriptive labels per instrument. No AI, no advice.
+    columns:
+      - name: token
+        data_tests: [unique, not_null]
+
+  - name: mart_ai_insights
+    description: Hourly Cortex AI_COMPLETE narrative per instrument. Grain = token + insight_hour.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: ['token', 'insight_hour']
+    columns:
+      - name: insight_text
+        data_tests: [not_null]

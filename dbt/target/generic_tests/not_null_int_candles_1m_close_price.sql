@@ -1,0 +1,1 @@
+{{ test_not_null(column_name="close_price", model=get_where_subquery(ref('int_candles_1m'))) }}

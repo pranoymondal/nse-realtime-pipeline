@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+RUN useradd --create-home app
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY loader.py .
+RUN chown -R app:app /app
+USER app
+CMD ["python", "-u", "loader.py"]

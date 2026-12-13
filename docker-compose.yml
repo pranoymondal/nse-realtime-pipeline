@@ -1,0 +1,110 @@
+name: nse-pipeline
+
+x-defaults: &defaults
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+
+  kafka:
+    image: apache/kafka:4.1.1
+    <<: *defaults
+    hostname: kafka
+    ports:
+      - "29092:29092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,PLAINTEXT_HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+  snowpipe-loader:
+    build: ./snowpipe_loader
+    <<: *defaults
+    env_file: .env
+    volumes:
+      - ./keys:/keys:ro
+    depends_on:
+      kafka: {condition: service_healthy}
+
+  producer:
+    build: ./producer
+    <<: *defaults
+    env_file: .env
+    depends_on:
+      kafka: {condition: service_healthy}
+  connect:
+    build: ./connect
+    <<: *defaults
+    hostname: connect
+    ports:
+      - "8083:8083"
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx1g"
+    depends_on:
+      kafka: {condition: service_healthy}
+
+  connector-init:
+    image: python:3.12-slim
+    env_file: .env
+    environment:
+      CONNECT_URL: http://connect:8083
+    volumes:
+      - ./connect/register_connector.py:/app/register_connector.py:ro
+      - ./keys:/keys:ro
+    command: ["python", "-u", "/app/register_connector.py"]
+    depends_on:
+      - connect
+    restart: "no"
+  dbt:
+    build: ./dbt
+    <<: *defaults
+    env_file: .env
+    volumes:
+      - ./keys:/keys:ro
+    depends_on:
+      connector-init: {condition: service_completed_successfully}  
+  dashboard:
+    build: ./streamlit_app
+    <<: *defaults
+    env_file: .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./keys:/keys:ro  
+  ollama:
+    image: ollama/ollama:latest
+    <<: *defaults
+    volumes:
+      - ollama-data:/root/.ollama     # downloaded models survive restarts
+
+  local-ai:
+    build: ./local_ai
+    <<: *defaults
+    env_file: .env
+    volumes:
+      - ./keys:/keys:ro
+    depends_on:
+      - ollama
+volumes:
+  kafka-data:
+  ollama-data:

@@ -1,0 +1,32 @@
+name: nse_market
+version: "1.0.0"
+config-version: 2
+profile: nse_market
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  enable_ai: false          # flip to true only when Cortex works in your account
+  ai_model: "llama3.1-8b"   # small = cheap
+  lookback_minutes: 30      # how far back incremental models re-read to catch late ticks
+
+models:
+  nse_market:
+    +persist_docs: {relation: true, columns: true}   # descriptions appear in Snowflake
+    staging:
+      +tags: ["frequent"]
+    intermediate:
+      +tags: ["frequent"]
+    marts:
+      +tags: ["frequent"]
+      ai:
+        +tags: ["ai"]
+
+seeds:
+  nse_market:
+    +column_types:
+      token: varchar

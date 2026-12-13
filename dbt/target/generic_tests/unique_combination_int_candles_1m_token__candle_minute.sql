@@ -1,0 +1,1 @@
+{{ test_unique_combination(columns=["token","candle_minute"], model=get_where_subquery(ref('int_candles_1m'))) }}

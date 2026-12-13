@@ -1,0 +1,13 @@
+USE ROLE SYSADMIN;
+USE WAREHOUSE MARKET_WH;
+
+-- Is data arriving? (run a few times; the count should grow)
+SELECT COUNT(*) AS rows_landed,
+       MAX(RECORD_CONTENT:produced_at::TIMESTAMP_TZ) AS latest_tick
+FROM MARKET_DB.RAW.MARKET_TICKS;
+
+-- Peek at the newest raw JSON
+SELECT RECORD_METADATA, RECORD_CONTENT
+FROM MARKET_DB.RAW.MARKET_TICKS
+ORDER BY RECORD_CONTENT:produced_at DESC
+LIMIT 10;

@@ -1,0 +1,1 @@
+{{ test_unique(column_name="token", model=get_where_subquery(ref('mart_intraday_summary'))) }}
