@@ -1,11 +1,20 @@
 """
-Build producer/watchlist.csv (and dbt/seeds/instruments.csv) for all NIFTY 50 + NIFTY NEXT 50 stocks.
+Build producer/watchlist.csv (and dbt/seeds/instruments.csv).
+
+Default: NIFTY 50 stocks + the NIFTY 50 index (51 instruments).
+Add --next50 to include NIFTY NEXT 50 stocks and the NIFTY BANK / NEXT 50 indices too.
 
 Run it on your machine (not in Docker), then rebuild the producer:
-    python3 producer/build_watchlist.py
+    python producer/build_watchlist.py            # NIFTY 50 only
+    python producer/build_watchlist.py --next50   # NIFTY 50 + NIFTY NEXT 50
     docker compose up -d --build producer
 
 Re-run after NSE's semi-annual index rebalancing (around March and September).
+
+Inputs:
+  * NSE index constituent CSVs (downloaded automatically; if NSE blocks the download,
+    save them from nseindia.com into producer/ with the names below and run again)
+  * Angel One scrip master JSON (maps "RELIANCE-EQ" -> token "2885")
 """
 import csv
 import io
@@ -30,10 +39,9 @@ INDEX_FILES = {
 SCRIP_MASTER = "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json"
 
 # Index tokens to stream too (Angel One index tokens on NSE, exchangeType 1)
-INDEX_ROWS = [
-    ("99926000", "NIFTY 50", "Nifty 50 Index"),
-    ("99926009", "NIFTY BANK", "Nifty Bank Index"),
-]
+INDEX_ROWS = [("99926000", "NIFTY 50", "Nifty 50 Index")]
+EXTRA_INDEX_ROWS = [("99926009", "NIFTY BANK", "Nifty Bank Index")]
+WITH_NEXT50 = "--next50" in sys.argv
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)", "Accept": "text/csv,*/*"}
 
@@ -68,7 +76,8 @@ def load_constituents(index_name: str) -> list[dict]:
 
 def main():
     constituents = []
-    for index_name in INDEX_FILES:
+    indexes = list(INDEX_FILES) if WITH_NEXT50 else ["NIFTY 50"]
+    for index_name in indexes:
         for r in load_constituents(index_name):
             constituents.append({**r, "index": index_name})
 
@@ -77,8 +86,8 @@ def main():
     nse_tokens = {s["symbol"]: s["token"] for s in scrips if s.get("exch_seg") == "NSE"}
 
     # Find the NIFTY NEXT 50 index token too, if the scrip master lists it
-    index_rows = list(INDEX_ROWS)
-    for s in scrips:
+    index_rows = list(INDEX_ROWS) + (EXTRA_INDEX_ROWS if WITH_NEXT50 else [])
+    for s in scrips if WITH_NEXT50 else []:
         if s.get("exch_seg") == "NSE" and s.get("instrumenttype") == "AMXIDX" and \
                 s.get("symbol", "").upper() in ("NIFTY NEXT 50", "NIFTYNXT50"):
             index_rows.append((s["token"], "NIFTY NEXT 50", "Nifty Next 50 Index"))

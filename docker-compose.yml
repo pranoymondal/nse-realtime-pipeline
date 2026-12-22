@@ -37,14 +37,14 @@ services:
       interval: 10s
       timeout: 10s
       retries: 12
-  snowpipe-loader:
-    build: ./snowpipe_loader
-    <<: *defaults
-    env_file: .env
-    volumes:
-      - ./keys:/keys:ro
-    depends_on:
-      kafka: {condition: service_healthy}
+  # snowpipe-loader:
+  #   build: ./snowpipe_loader
+  #   <<: *defaults
+  #   env_file: .env
+  #   volumes:
+  #     - ./keys:/keys:ro
+  #   depends_on:
+  #     kafka: {condition: service_healthy}
 
   producer:
     build: ./producer

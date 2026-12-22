@@ -8,6 +8,7 @@
 #   (Ctrl+B then D to detach;  tmux attach -t oci  to come back)
 #
 # Optional overrides:  OCPUS=1 MEMORY_GB=6 ./scripts/oci_create_vm.sh
+# Phone alert when done: NOTIFY_URL=https://ntfy.sh/<your-secret-topic> ./scripts/oci_create_vm.sh
 set -u
 
 # ---------- settings (change if needed) ----------
@@ -74,6 +75,9 @@ show_vm() {
     sleep 10
   done
   log "DONE. Public IP: ${IP:-unknown}"
+  if [ -n "${NOTIFY_URL:-}" ]; then   # e.g. https://ntfy.sh/<your-secret-topic>
+    curl -s -d "Oracle A1 VM created. Public IP: ${IP:-unknown}" "$NOTIFY_URL" >/dev/null || true
+  fi
   echo
   echo "Connect with:  ssh -i $SSH_KEY ubuntu@${IP:-<public-ip>}"
   printf '\a'
