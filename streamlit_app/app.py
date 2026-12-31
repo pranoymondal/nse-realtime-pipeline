@@ -5,6 +5,7 @@ Credentials come from (in order):
   1. st.secrets["snowflake"]      -> Streamlit Community Cloud / .streamlit/secrets.toml
   2. environment variables + key file  -> docker compose
 """
+import json
 import os
 from datetime import datetime
 from datetime import time as dtime
@@ -375,3 +376,66 @@ if os.getenv("SHOW_SIGNALS", "false").lower() == "true" and table_exists("mart_s
                 st.dataframe(bt, width="stretch", hide_index=True)
                 st.caption("Hit rate = % of times price moved the expected way. Around 50% is a coin toss. "
                            "Fewer than ~100 occurrences or a few days of data is too little to judge.")
+
+# ----------------------------------------------------------------------------- multi-timeframe engine (local only)
+TF_ORDER = ["Daily", "Weekly", "Monthly", "3 Month", "12 Month", "4 Hour", "1 Hour", "15 Minute", "5 Minute"]
+
+if os.getenv("SHOW_SIGNALS", "false").lower() == "true" and table_exists("mtf_result"):
+    st.divider()
+    st.subheader("Multi-timeframe rule engine (personal use)")
+    res_all = query("select * from mtf_result order by recommendation, match_pct desc nulls last, symbol")
+    if res_all.empty:
+        st.info("The engine has not written results yet.")
+    else:
+        run_at = pd.to_datetime(res_all["run_at_ist"]).max()
+        req = float(res_all["match_required"].iloc[0])
+        st.caption(f"Engine run: {run_at:%d %b %Y, %H:%M:%S} IST · MATCH_REQUIRED = {req:.0%} · "
+                   "Match % is rule agreement, not the probability of profit.")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("BUY", int((res_all["recommendation"] == "BUY").sum()))
+        c2.metric("SELL", int((res_all["recommendation"] == "SELL").sum()))
+        c3.metric("NO TRADE", int((res_all["recommendation"] == "NO TRADE").sum()))
+        st.dataframe(res_all[["symbol", "recommendation", "higher_tf_gate", "intraday", "direction",
+                              "matched", "available", "match_pct", "failed_timeframes"]],
+                     width="stretch", hide_index=True,
+                     column_config={"match_pct": st.column_config.NumberColumn("Match %", format="%.1f"),
+                                    "direction": st.column_config.TextColumn("Stronger side")})
+
+        mtf_symbol = st.selectbox("Details for", res_all["symbol"].tolist(), key="mtf_symbol")
+        mtf_token = res_all.loc[res_all["symbol"] == mtf_symbol, "token"].iloc[0]
+        chk = query("select * from mtf_checks where token = %s", (mtf_token,))
+        tfr = query("select * from mtf_timeframes where token = %s", (mtf_token,))
+        fin = res_all[res_all["token"] == mtf_token].iloc[0]
+
+        st.markdown("**A. Checks** - result (value used), last closed candle per timeframe")
+        chk["cell"] = chk["result"] + " (" + chk["value_used"].fillna("") + ")"
+        a = chk.pivot_table(index=["check_no", "check_name"], columns="timeframe", values="cell", aggfunc="first")
+        a = a.reindex(columns=[t for t in TF_ORDER if t in a.columns]).reset_index(level=0, drop=True)
+        st.dataframe(a, width="stretch")
+
+        st.markdown("**B. Summary** and **C. nearest support / resistance**")
+        tfr["order"] = tfr["timeframe"].map({t: i for i, t in enumerate(TF_ORDER)})
+        b = tfr.sort_values("order")
+        b["match"] = b.apply(lambda r: "" if pd.isna(r["buy_pct"]) else
+                             f"BUY {r['buy_pct']:.0f}% / SELL {r['sell_pct']:.0f}%", axis=1)
+        st.dataframe(b[["timeframe", "candle_ts", "buy", "sell", "neutral", "na", "match", "stoch_k",
+                        "stoch_filter", "signal", "support", "resistance"]],
+                     width="stretch", hide_index=True,
+                     column_config={"candle_ts": st.column_config.DatetimeColumn("Last closed candle",
+                                                                                 format="DD MMM YYYY HH:mm"),
+                                    "support": st.column_config.NumberColumn(format="%.2f"),
+                                    "resistance": st.column_config.NumberColumn(format="%.2f")})
+
+        st.markdown("**D. Final result**")
+        side = fin["recommendation"] if fin["recommendation"] != "NO TRADE" else f"{fin['direction']} (stronger side)"
+        st.markdown(
+            f"- **Recommendation:** {fin['recommendation']}\n"
+            f"- **Higher timeframe gate:** {fin['higher_tf_gate']}"
+            + (f" - failed: {fin['failed_timeframes']}" if fin["failed_timeframes"] else "") + "\n"
+            f"- **Intraday:** {fin['intraday']}\n"
+            f"- **Total matched:** {fin['matched']} of {fin['available']} available checks "
+            f"({fin['match_pct']}%) in the {side} direction"
+            + (f"\n- **Note:** {fin['note']}" if fin["note"] else ""))
+        with st.expander("Checks that disagreed / data missing or excluded"):
+            st.write("**Disagreed:**", ", ".join(json.loads(fin["disagreed"])) or "none")
+            st.write("**Missing or excluded:**", ", ".join(json.loads(fin["missing"])) or "none")
